@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Estetik Mungil</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-pink: #d63384;
+            --background-pink: #ffeef3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef3 0%, #ffffff 100%);
+            padding: 20px;
+        }
+
+        /* --- PENGATURAN UKURAN DI SINI --- */
+        .main-container {
+            text-align: center;
+            /* Kamu bisa ganti 280px ke ukuran lain, tinggi akan mengikuti otomatis */
+            width: 100%;
+            max-width: 280px; 
+        }
+
+        .header-container {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .typing-text {
+            font-size: 16px; /* Ukuran teks disesuaikan agar lebih kecil */
+            font-weight: 600;
+            color: var(--primary-pink);
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid var(--primary-pink);
+            width: 0;
+            animation: typing 3.5s steps(40, end) forwards, blink 0.75s step-end infinite;
+        }
+
+        /* Video Container dengan Aspect Ratio Tetap (9:16) */
+        .video-player-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16; /* Menjaga rasio tetap 720x1280 */
+            border-radius: 15px;
+            background-color: #000;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tombol Play Tengah Mungil */
+        .central-play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+        }
+
+        .central-play-button::after {
+            content: '';
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 18px solid #fff;
+            margin-left: 5px;
+        }
+
+        .video-player-container.is-playing .central-play-button {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Progress Bar Tipis */
+        .progress-bar-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-pink);
+            width: 0%;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--primary-pink) } }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="header-container">
+            <div class="typing-text">Hai, lihat ini ya! ✨</div>
+        </div>
+
+        <div class="video-player-container" id="videoContainer" onclick="togglePlay()">
+            <video id="myVideo" playsinline loop>
+                <source src="URL_RAW_GITHUB_KAMU.mp4" type="video/mp4">
+            </video>
+
+            <div class="central-play-button"></div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const container = document.getElementById('videoContainer');
+        const progressBar = document.getElementById('progressBar');
+
+        function togglePlay() {
+            if (video.paused) {
+                video.play();
+                container.classList.add('is-playing');
+            } else {
+                video.pause();
+                container.classList.remove('is-playing');
+            }
+        }
+
+        video.addEventListener('timeupdate', () => {
+            const percentage = (video.currentTime / video.duration) * 100;
+            progressBar.style.width = percentage + '%';
+        });
+    </script>
+
+</body>
+</html>
